@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050816">
+  <title>StudySphere AI | Futuristic Study Buddy</title>
+  <link rel="icon" type="image/svg+xml" href="../static/images/favicon.svg">
+  <link rel="shortcut icon" href="../static/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../static/css/style.css">
+</head>
+<body>
+  <div class="boot-screen" id="bootScreen" aria-hidden="true">
+    <div class="boot-core"><span></span><span></span><span></span></div>
+    <div class="boot-name">STUDYSPHERE <b>AI</b></div>
+    <div class="boot-line"><i></i></div>
+    <div class="boot-copy">INITIALIZING LEARNING SPACE</div>
+  </div>
+
+  <canvas id="spaceCanvas" aria-hidden="true"></canvas>
+  <canvas id="cursorCanvas" aria-hidden="true"></canvas>
+  <div class="cyber-grid" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="scanline" aria-hidden="true"></div>
+  <div class="mouse-glow" id="mouseGlow" aria-hidden="true"></div>
+
+  <div class="aurora" aria-hidden="true">
+    <span class="orb orb-a"></span>
+    <span class="orb orb-b"></span>
+    <span class="orb orb-c"></span>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="#" data-view-link="dashboard" aria-label="StudySphere AI home">
+      <span class="brand-mark">
+        <span class="brand-ring"></span>
+        <span class="brand-core">S</span>
+      </span>
+      <span class="brand-copy">
+        <strong>StudySphere</strong>
+        <small>AI STUDY SYSTEM</small>
+      </span>
+    </a>
+
+    <div class="system-pill">
+      <span class="online-dot"></span>
+      <span id="systemStatus">AI SYSTEM ONLINE</span>
+      <span class="system-divider"></span>
+      <span class="mono" id="liveClock">--:--</span>
+    </div>
+
+    <button class="focus-toggle magnetic" id="focusToggle" type="button">
+      <span class="focus-icon">◉</span>
+      <span>Focus mode</span>
+    </button>
+  </header>
+
+  <aside class="dock" aria-label="Primary navigation">
+    <div class="dock-line"></div>
+    <nav class="dock-nav" id="nav">
+      <div class="dock-highlight" id="navHighlight"></div>
+      <button class="dock-item is-active magnetic" data-view="dashboard" data-label="Dashboard" aria-label="Dashboard">
+        <span class="dock-icon">⌂</span><span class="dock-label">Home</span>
+      </button>
+      <button class="dock-item magnetic" data-view="chat" data-label="AI Chat" aria-label="AI Chat">
+        <span class="dock-icon">◎</span><span class="dock-label">Chat</span>
+      </button>
+      <button class="dock-item magnetic" data-view="quiz" data-label="Quiz Lab" aria-label="Quiz Lab">
+        <span class="dock-icon">✦</span><span class="dock-label">Quiz</span>
+      </button>
+      <button class="dock-item magnetic" data-view="notes" data-label="Smart Notes" aria-label="Smart Notes">
+        <span class="dock-icon">▤</span><span class="dock-label">Notes</span>
+      </button>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <section class="view is-active" id="view-dashboard">
+      <div class="hero-grid">
+        <div class="hero-copy reveal" style="--delay: .05s">
+          <div class="eyebrow"><span></span> PERSONAL LEARNING COMMAND CENTER</div>
+          <h1 class="hero-title">Study smarter.<br><em>Think beyond.</em></h1>
+          <p class="hero-sub">Turn questions into clarity, notes into knowledge, and revision into measurable progress with your AI study companion.</p>
+          <div class="hero-actions">
+            <button class="primary-btn magnetic" data-go="chat"><span>Ask StudySphere</span><b>↗</b></button>
+            <button class="ghost-btn magnetic" data-go="quiz"><span>Launch Quiz Lab</span></button>
+          </div>
+          <div class="mini-status">
+            <span><i></i> AI READY</span>
+            <span>03 MODULES ACTIVE</span>
+            <span>v1.0</span>
+          </div>
+        </div>
+
+        <div class="ai-core-wrap reveal" style="--delay: .15s" aria-hidden="true">
+          <div class="hud-ring hud-ring-1"><span>STUDY</span><span>LEARN</span><span>REVISE</span></div>
+          <div class="hud-ring hud-ring-2"></div>
+          <div class="hud-ring hud-ring-3"></div>
+          <div class="ai-core">
+            <div class="core-glow"></div>
+            <div class="core-logo">S<span>AI</span></div>
+          </div>
+          <div class="orbit-dot dot-1"></div>
+          <div class="orbit-dot dot-2"></div>
+          <div class="orbit-dot dot-3"></div>
+          <div class="hud-caption">NEURAL STUDY ENGINE</div>
+        </div>
+      </div>
+
+      <div class="section-heading reveal" style="--delay: .22s">
+        <div><span class="kicker">// LIVE OVERVIEW</span><h2>Your learning pulse</h2></div>
+        <span class="section-code mono">SESSION_01</span>
+      </div>
+
+      <div class="stat-grid">
+        <article class="stat-card tilt-card reveal" style="--delay:.26s">
+          <div class="stat-top"><span class="stat-icon">↯</span><span class="trend">+1 today</span></div>
+          <span class="stat-value" data-count="4">0</span>
+          <span class="stat-label">Day study streak</span>
+          <div class="stat-line"><i style="--w:68%"></i></div>
+        </article>
+        <article class="stat-card tilt-card reveal" style="--delay:.31s">
+          <div class="stat-top"><span class="stat-icon">✦</span><span class="trend">+3 this week</span></div>
+          <span class="stat-value" data-count="18">0</span>
+          <span class="stat-label">Quizzes completed</span>
+          <div class="stat-line"><i style="--w:82%"></i></div>
+        </article>
+        <article class="stat-card tilt-card reveal" style="--delay:.36s">
+          <div class="stat-top"><span class="stat-icon">▤</span><span class="trend">Synced</span></div>
+          <span class="stat-value" data-count="27">0</span>
+          <span class="stat-label">Smart notes saved</span>
+          <div class="stat-line"><i style="--w:74%"></i></div>
+        </article>
+        <article class="stat-card tilt-card reveal" style="--delay:.41s">
+          <div class="stat-top"><span class="stat-icon">◈</span><span class="trend">Excellent</span></div>
+          <span class="stat-value"><span data-count="82">0</span><small>%</small></span>
+          <span class="stat-label">Average quiz score</span>
+          <div class="stat-line"><i style="--w:82%"></i></div>
+        </article>
+      </div>
+
+      <div class="dashboard-grid">
+        <article class="panel activity-panel tilt-card reveal" style="--delay:.45s">
+          <div class="panel-head">
+            <div><span class="kicker">ACTIVITY STREAM</span><h3>Recent learning</h3></div>
+            <span class="pulse-tag"><i></i> LIVE</span>
+          </div>
+          <ul class="activity-list" id="activityList">
+            <li><span class="activity-icon cyan">◎</span><div><b>AI Chat</b><p>Asked about photosynthesis stages</p></div><time>12m</time></li>
+            <li><span class="activity-icon violet">✦</span><div><b>Quiz Lab</b><p>Scored 9/10 on Cell Biology</p></div><time>1h</time></li>
+            <li><span class="activity-icon pink">▤</span><div><b>Smart Notes</b><p>Saved “Thermodynamics laws”</p></div><time>3h</time></li>
+          </ul>
+        </article>
+
+        <article class="panel progress-panel tilt-card reveal" style="--delay:.5s">
+          <div class="panel-head">
+            <div><span class="kicker">WEEKLY SIGNAL</span><h3>Focus intensity</h3></div>
+            <span class="mono dim">82%</span>
+          </div>
+          <div class="focus-chart" aria-label="Weekly study activity">
+            <div class="bar" style="--h:38%"><i></i><span>M</span></div>
+            <div class="bar" style="--h:58%"><i></i><span>T</span></div>
+            <div class="bar" style="--h:44%"><i></i><span>W</span></div>
+            <div class="bar active" style="--h:84%"><i></i><span>T</span></div>
+            <div class="bar" style="--h:66%"><i></i><span>F</span></div>
+            <div class="bar" style="--h:74%"><i></i><span>S</span></div>
+            <div class="bar" style="--h:52%"><i></i><span>S</span></div>
+          </div>
+          <div class="chart-foot"><span>5h 42m focused</span><span class="accent">↑ 14%</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="view" id="view-chat">
+      <div class="page-head">
+        <div><span class="kicker">// NEURAL TUTOR</span><h1>AI Study Chat</h1><p>Ask anything. Switch depth instantly. Learn at your pace.</p></div>
+        <div class="page-badge"><i></i><span>MODEL</span><b>STUDY-AI</b></div>
+      </div>
+
+      <div class="chat-layout">
+        <aside class="chat-sidebar panel">
+          <span class="kicker">LEARNING MODES</span>
+          <button class="mode-btn is-active" data-mode="simple"><span>◌</span><div><b>Simple</b><small>Easy explanation</small></div></button>
+          <button class="mode-btn" data-mode="exam"><span>✎</span><div><b>Exam mode</b><small>Structured answers</small></div></button>
+          <button class="mode-btn" data-mode="deep"><span>⌘</span><div><b>Deep dive</b><small>Detailed concepts</small></div></button>
+          <div class="sidebar-tip"><span>TIP</span><p>Try “Explain pointers in C with an example.”</p></div>
+        </aside>
+
+        <div class="chat-shell panel">
+          <div class="chat-head">
+            <div class="ai-avatar"><span>S</span><i></i></div>
+            <div><b>StudySphere AI</b><small><i></i> Online · Simple mode</small></div>
+            <span class="chat-encrypted mono">SESSION ENCRYPTED</span>
+          </div>
+          <div class="chat-log" id="chatLog">
+            <div class="msg msg-bot">
+              <div class="msg-avatar">S</div>
+              <div class="bubble"><span class="bubble-tag">STUDYSPHERE</span>Hey! What are we studying today? I can explain a topic, create an exam answer, or turn it into a quick quiz.</div>
+            </div>
+          </div>
+          <div class="quick-chips">
+            <button class="chip magnetic" data-prompt="Explain this in simple words">Simplify</button>
+            <button class="chip magnetic" data-prompt="Give me a practical example">Example</button>
+            <button class="chip magnetic" data-prompt="Give me a 10 mark exam answer">10-mark answer</button>
+            <button class="chip magnetic" data-prompt="Quiz me on this topic">Quiz me</button>
+          </div>
+          <form class="chat-input" id="chatForm">
+            <span class="prompt-symbol">›</span>
+            <input type="text" id="chatInput" placeholder="Ask StudySphere anything…" autocomplete="off">
+            <button type="submit" class="send-btn magnetic" aria-label="Send"><span>Send</span><b>↗</b></button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-quiz">
+      <div class="page-head">
+        <div><span class="kicker">// KNOWLEDGE TESTING</span><h1>Quiz Lab</h1><p>Challenge your memory. Get instant feedback. Level up.</p></div>
+        <div class="page-badge"><i></i><span>DIFFICULTY</span><b>ADAPTIVE</b></div>
+      </div>
+
+      <div class="quiz-shell panel">
+        <div class="quiz-hud">
+          <div><span class="mono" id="quizPos">QUESTION 01 / 05</span><strong id="quizScore">Score 0</strong></div>
+          <div class="quiz-progress-track"><div class="quiz-progress-fill" id="quizProgress"></div></div>
+          <span class="accuracy-pill">LIVE SCORE</span>
+        </div>
+        <div class="quiz-card" id="quizCard"></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-notes">
+      <div class="page-head">
+        <div><span class="kicker">// KNOWLEDGE VAULT</span><h1>Smart Notes</h1><p>Capture ideas, organize topics, and build your revision library.</p></div>
+        <div class="page-badge"><i></i><span>VAULT</span><b>SYNCED</b></div>
+      </div>
+
+      <div class="notes-layout">
+        <form class="note-composer panel" id="noteForm">
+          <div class="composer-head"><span class="kicker">NEW MEMORY</span><span class="mono dim">AUTO-SAVE READY</span></div>
+          <input type="text" id="noteTitle" placeholder="Give your note a title…" required>
+          <textarea id="noteBody" placeholder="Write or paste your study notes here…" rows="6" required></textarea>
+          <div class="composer-row">
+            <div class="tag-input-wrap"><span>#</span><input type="text" id="noteTag" placeholder="subject-tag"></div>
+            <button type="submit" class="primary-btn magnetic"><span>Save to vault</span><b>＋</b></button>
+          </div>
+        </form>
+        <div class="notes-side">
+          <div class="notes-toolbar"><div><span class="kicker">SAVED NOTES</span><h3>Your knowledge vault</h3></div><span class="note-count" id="noteCount">0 ITEMS</span></div>
+          <div class="notes-grid" id="notesGrid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"><span>✓</span><p>Saved</p></div>
+  <script src="../static/js/app.js"></script>
+</body>
+</html>
